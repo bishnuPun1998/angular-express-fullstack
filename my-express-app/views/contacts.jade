@@ -1,0 +1,111 @@
+extends layout
+
+block content
+
+  h1 Contact Messages
+
+  .contacts-layout
+
+    //- ---------- FORM (submits through the API) ----------
+    section.card
+      h2 Send a message
+
+      form#contact-form(novalidate)
+
+        .field
+          label(for='name') Name
+          input#name(type='text', name='name', maxlength='100', autocomplete='name')
+          small.error(data-error-for='name')
+
+        .field
+          label(for='email') Email
+          input#email(type='email', name='email', maxlength='254', autocomplete='email')
+          small.error(data-error-for='email')
+
+        .field
+          label(for='category') Category
+          select#category(name='category')
+            each c in categories
+              option(value=c)= c.charAt(0).toUpperCase() + c.slice(1)
+          small.error(data-error-for='category')
+
+        .field
+          label(for='subject') Subject
+          input#subject(type='text', name='subject', maxlength='150')
+          small.error(data-error-for='subject')
+
+        .field
+          label(for='message') Message
+          textarea#message(name='message', rows='5', maxlength='2000')
+          small.error(data-error-for='message')
+
+        button#submit-btn(type='submit') Submit
+        p#form-status(role='status')
+
+    //- ---------- LIST (receives data through the API) ----------
+    section.card
+      h2 Submitted messages
+
+      .toolbar
+        input#search(type='search', placeholder='Search name, email, subject, message...')
+
+        select#filter-status(title='Status')
+          option(value='') All statuses
+          each s in statuses
+            option(value=s)= s.replace('_', ' ')
+
+        select#filter-category(title='Category')
+          option(value='') All categories
+          each c in categories
+            option(value=c)= c
+
+        label From
+          input#date-from(type='date')
+        label To
+          input#date-to(type='date')
+
+        select#sort(title='Sort')
+          option(value='createdAt:desc') Newest first
+          option(value='createdAt:asc') Oldest first
+          option(value='name:asc') Name A-Z
+          option(value='name:desc') Name Z-A
+          option(value='subject:asc') Subject A-Z
+          option(value='status:asc') Status
+
+        select#limit(title='Rows per page')
+          option(value='5') 5 / page
+          option(value='10', selected) 10 / page
+          option(value='20') 20 / page
+          option(value='50') 50 / page
+
+        button#reset(type='button') Reset
+
+      .table-wrap
+        table#contacts-table
+          thead
+            tr
+              th Name
+              th Email
+              th Category
+              th Subject
+              th Message
+              th Status
+              th Created
+              th
+          tbody#contacts-body
+
+      p#empty-state(hidden) No messages match your filters.
+
+      .pager
+        button#prev(type='button') &laquo; Prev
+        span#page-info
+        button#next(type='button') Next &raquo;
+
+      details
+        summary What is the API actually sending / receiving?
+        h3 Request payload &mdash; POST /api/contacts/search
+        pre#payload-preview
+        h3 Response meta
+        pre#meta-preview
+
+  script(src='/javascripts/contacts.js')

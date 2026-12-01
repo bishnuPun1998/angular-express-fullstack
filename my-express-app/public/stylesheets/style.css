@@ -1,0 +1,44 @@
+/* body {
+  background-color: #00B7FF;
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+} */
+
+/* a {
+  color: #00B7FF;
+} */
+
+body {
+  background-color: #00B7FF;
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+/* a {
+  color: #00B7FF;
+} */
+/* ---------- Contacts module ---------- */
+.contacts-layout { display: grid; gap: 20px; grid-template-columns: minmax(280px, 380px) 1fr; align-items: start; }
+@media (max-width: 960px) { .contacts-layout { grid-template-columns: 1fr; } }
+
+.card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+.card h2 { margin-top: 0; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: bold; margin-bottom: 4px; }
+.field input, .field select, .field textarea { width: 100%; box-sizing: border-box; padding: 8px; }
+.field .error, #form-status.fail { color: #c0392b; }
+#form-status.ok { color: #1e8449; }
+small.error { display: block; min-height: 1em; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar input[type=search] { flex: 1 1 220px; }
+.toolbar input, .toolbar select, .toolbar button { padding: 6px; }
+
+.table-wrap { overflow-x: auto; }
+#contacts-table { border-collapse: collapse; width: 100%; }
+#contacts-table th, #contacts-table td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+
+.pager { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+details { margin-top: 16px; }
+details pre { background: #f4f6f8; padding: 10px; overflow-x: auto; }

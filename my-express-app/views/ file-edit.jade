@@ -1,0 +1,42 @@
+extends layout
+
+block content
+
+    h1 Edit File
+
+    p
+        strong Current File:
+        |  #{file.originalName}
+
+    p
+        strong Type:
+        |  #{file.mimeType}
+
+    p
+        strong Size:
+        |  #{file.size} bytes
+
+    hr
+
+    h2 Replace File
+
+    form(
+        action="/files/update/" + file._id
+        method="POST"
+        enctype="multipart/form-data"
+    )
+
+        input(
+            type="file"
+            name="file"
+            required
+        )
+
+        br
+        br
+
+        button(type="submit") Update File
+
+        |  
+
+        a(href="/files") Cancel

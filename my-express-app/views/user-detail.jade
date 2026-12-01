@@ -1,0 +1,31 @@
+// views/user-detail.jade
+
+extends layout
+
+block content
+
+    h1 User Details
+
+    p
+        strong ID:
+        |  #{user._id}
+
+    p
+        strong Name:
+        |  #{user.name}
+
+    p
+        strong Email:
+        |  #{user.email}
+
+    p
+        strong Created At:
+        |  #{user.createdAt}
+
+    p
+        strong Updated At:
+        |  #{user.updatedAt}
+
+    br
+
+    a(href="/users") Back to Users

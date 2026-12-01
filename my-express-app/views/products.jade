@@ -1,0 +1,120 @@
+extends layout
+
+block content
+
+    h1= editMode ? 'Update Product' : 'Create Product'
+
+    form(
+        action=editMode ? '/products/update/' + product.id : '/products'
+        method="POST"
+    )
+
+        div
+            label(for="name") Name
+            br
+            input(
+                type="text"
+                name="name"
+                id="name"
+                value=editMode ? product.name : ''
+                required
+            )
+
+        br
+
+        div
+            label(for="price") Price
+            br
+            input(
+                type="number"
+                name="price"
+                id="price"
+                value=editMode ? product.price : ''
+                required
+            )
+
+        br
+
+        div
+            label(for="category") Category
+            br
+            input(
+                type="text"
+                name="category"
+                id="category"
+                value=editMode ? product.category : ''
+                required
+            )
+
+        br
+
+        div
+            label(for="description") Description
+            br
+            textarea(
+                name="description"
+                id="description"
+            )= editMode ? product.description : ''
+
+        br
+
+        if editMode
+            button(type="submit") Update Product
+            |  
+            a(href="/products") Cancel
+        else
+            button(type="submit") Create Product
+
+    hr
+
+    h2 Product List
+
+    if products && products.length
+
+        table(
+            border="1"
+            cellpadding="10"
+            cellspacing="0"
+        )
+
+            thead
+                tr
+                    th ID
+                    th Name
+                    th Price
+                    th Category
+                    th Actions
+
+            tbody
+
+                each item in products
+
+                    tr
+
+                        td= item.id
+                        td= item.name
+                        td= item.price
+                        td= item.category
+
+                        td
+
+                            a(
+                                href="/products/edit/" + item.id
+                            ) Edit
+
+                            |  
+
+                            form(
+                                action="/products/delete/" + item.id
+                                method="POST"
+                                style="display:inline;"
+                            )
+
+                                button(
+                                    type="submit"
+                                    onclick="return confirm('Delete this product?')"
+                                ) Delete
+
+    else
+
+        p No products found.
